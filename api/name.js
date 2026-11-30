@@ -24,6 +24,7 @@ export const modelConfigMap = {
     label: '通义千问（DashScope 兼容模式）',
     // 注意：必须用 compatible-mode 地址，普通地址不兼容 OpenAI 协议
     baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    baseURLEnv: 'QWEN_BASE_URL',
     apiKeyEnv: 'QWEN_API_KEY',
     defaultModel: 'qwen-plus'
   },
@@ -67,13 +68,14 @@ function pickConfig(modelKey) {
   if (!apiKey) return { error: `未配置环境变量 ${conf.apiKeyEnv}，请先在 .env 或 Vercel 环境变量中填入密钥` };
 
   const model = (conf.modelEnv && process.env[conf.modelEnv]) || conf.defaultModel;
+  const baseURL = (conf.baseURLEnv && process.env[conf.baseURLEnv]) || conf.baseURL;
   return {
     key,
     label: conf.label,
-    baseURL: conf.baseURL,
+    baseURL,
     apiKey,
     model,
-    url: `${conf.baseURL.replace(/\/$/, '')}/chat/completions`
+    url: `${baseURL.replace(/\/$/, '')}/chat/completions`
   };
 }
 
