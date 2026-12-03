@@ -54,8 +54,8 @@ vercel dev                  # 打开 http://localhost:3000
 ## 当前线上状态
 
 - 生产域名：https://ai-naming-platform-steel.vercel.app
-- 已接通模型：豆包 `doubao-seed-2-1-lite-260915`（火山方舟，`api/v3` 路径，关闭深度思考以降低首字延迟）
-- 其余三家状态：百炼已建 Key 但模型未开通/无额度（AccessDenied.Unpurchased）；Kimi 已建 Key 但账号余额为 0 被挂起；DeepSeek 尚未登录。配置与环境变量读取逻辑已就位，拿到有额度的密钥后填入 Vercel 即可切换
+- 已接通模型：豆包 `doubao-seed-2-1-lite-260915`（火山方舟，`api/v3` 路径，关闭深度思考以降低首字延迟）、DeepSeek `deepseek-chat`（已实名并创建 Key，本地链路实测通过）
+- 剩余两家状态：百炼已建 Key 但模型未开通/无额度（AccessDenied.Unpurchased）；Kimi 已建 Key 但账号余额为 0 被挂起。配置与环境变量读取逻辑已就位，拿到有额度的密钥后填入 Vercel 即可切换
 - 历史记录：Supabase `public.name_history`，流结束后自动落库
 
 ## 安全
